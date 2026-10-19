@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-beta.6] - 2026-10-18
+
 ### Added
 - `EOLIB_ENUM_STRINGS` CMake option (default `ON`). When it's off, the enum `ToString(value)` functions and `operator<<` overloads aren't compiled, which makes static executables smaller. The generated code guards them with `EOLIB_NO_ENUM_STRINGS`, which the `eolib` target exports to consumers, and the generated `ToString()` methods of structs and packets print enum fields as numbers instead.
 - `EOLIB_STRUCT_STRINGS` CMake option (default `ON`). When it's off, `Serializable::ToString()`, the generated `ToString()` methods of structs and packets, and `operator<<` for `Serializable` aren't compiled. The generated code guards them with `EOLIB_NO_STRUCT_STRINGS`, which the `eolib` target exports to consumers. `ToString()` is virtual, so this is the larger of the two savings: the vtables otherwise keep every `ToString()` in the executable, even with `--gc-sections`.
@@ -92,7 +94,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests for the packets in `eo-captured-packets`, checking byte-exact round trips and the field values of each packet against the captured properties, and pub/map file tests.
 - Documentation: getting started guide.
 
-[Unreleased]: https://github.com/ethanmoffat/eolib-cpp/compare/v0.1.0-beta.5...HEAD
+[Unreleased]: https://github.com/ethanmoffat/eolib-cpp/compare/v0.1.0-beta.6...HEAD
+[0.1.0-beta.6]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.6
 [0.1.0-beta.5]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.5
 [0.1.0-beta.4]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.4
 [0.1.0-beta.3]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.3
