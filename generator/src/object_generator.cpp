@@ -804,9 +804,11 @@ void ObjectGenerator::WriteDeclaration(const std::optional<std::string>& comment
                            "@param reader the reader that the data will be read from.");
     declaration.Line("void Deserialize(data::EoReader& reader) override;");
     declaration.Line();
+    declaration.Line("#ifndef EOLIB_NO_STRUCT_STRINGS");
     declaration.DocComment("Gets a human-readable representation of this object, for debugging purposes.\n\n"
                            "@return the object's fields and values, as a string.");
     declaration.Line("std::string ToString() const override;");
+    declaration.Line("#endif");
     declaration.Line();
     declaration.DocComment("Compares this object with another for equality. The deserialized byte size is not "
                            "compared.\n\n"
@@ -978,6 +980,7 @@ void ObjectGenerator::WriteSerializationDefinitions(CodeWriter& definitions) con
 
 void ObjectGenerator::WriteToStringDefinition(CodeWriter& definitions) const
 {
+    definitions.Line("#ifndef EOLIB_NO_STRUCT_STRINGS");
     definitions.Open("std::string " + qualified_name_ + "::ToString() const");
     if (code_.value_members.empty())
     {
@@ -996,6 +999,7 @@ void ObjectGenerator::WriteToStringDefinition(CodeWriter& definitions) const
         definitions.Line("return result;");
     }
     definitions.Close();
+    definitions.Line("#endif");
     definitions.Line();
 }
 

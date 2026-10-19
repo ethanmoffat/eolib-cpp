@@ -78,7 +78,7 @@ Note that `EoReader` never throws when it runs out of data. Reads past the end r
 `include/eolib/protocol/detail/serialization.hpp` holds helpers that are only used by generated code. It isn't part of the public API, and it's excluded from the API documentation. It contains:
 
 - `ChunkedReadingModeGuard` and `StringSanitizationGuard`, which save the reader's chunked reading mode or the writer's string sanitization mode and restore it when they go out of scope. Generated code uses them around `<chunked>` sections, so an exception in the middle of a chunked section doesn't leave the reader or writer in the wrong mode.
-- `FormatValue` overloads used by the generated `ToString()` methods, for strings, bools, vectors, optionals and variants.
+- `FormatValue` overloads used by the generated `ToString()` methods, for strings, bools, vectors, optionals and variants. Enums are printed by name, or as numbers when `EOLIB_NO_ENUM_STRINGS` is defined. When `EOLIB_NO_STRUCT_STRINGS` is defined, `Serializable` has no `ToString()`, and the generated classes don't define one.
 
 ### Errors
 
@@ -104,8 +104,8 @@ Within each folder, the files are split by what they contain. Files are only gen
 
 | File | Contents |
 |---|---|
-| `enums.hpp/.cpp` | `enum class` types, with a `ToString` function and `operator<<` for each |
-| `structs.hpp/.cpp` | Struct classes, derived from `Serializable` |
+| `enums.hpp/.cpp` | `enum class` types, with a `ToString` function and `operator<<` for each (inside `#ifndef EOLIB_NO_ENUM_STRINGS`) |
+| `structs.hpp/.cpp` | Struct classes, derived from `Serializable` (`ToString()` is inside `#ifndef EOLIB_NO_STRUCT_STRINGS`) |
 | `packets.hpp/.cpp` | Packet classes, derived from `net::Packet` |
 | `packet_factory.hpp/.cpp` | The `PacketFactory` class for the namespace |
 

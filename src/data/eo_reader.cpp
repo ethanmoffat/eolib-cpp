@@ -36,7 +36,8 @@ void CheckLength(int length)
 
 EoReader::EoReader(std::vector<std::uint8_t> data)
 {
-    auto owned = std::make_shared<const std::vector<std::uint8_t>>(std::move(data));
+    // Not make_shared: with -fno-rtti, it links libstdc++'s shared_ptr.o and its dependencies.
+    auto owned = std::shared_ptr<const std::vector<std::uint8_t>>(new const std::vector<std::uint8_t>(std::move(data)));
     data_ = owned->data();
     limit_ = static_cast<int>(owned->size());
     owner_ = std::move(owned);

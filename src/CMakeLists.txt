@@ -22,6 +22,19 @@ target_include_directories(
 
 target_compile_features(eolib PUBLIC cxx_std_17)
 
+# Public so that consumers see the same declarations (and Serializable vtable) the library was built with.
+if(NOT EOLIB_ENUM_STRINGS)
+    target_compile_definitions(eolib PUBLIC EOLIB_NO_ENUM_STRINGS)
+endif()
+if(NOT EOLIB_STRUCT_STRINGS)
+    target_compile_definitions(eolib PUBLIC EOLIB_NO_STRUCT_STRINGS)
+endif()
+
+# Lets consumers that link with --gc-sections drop the parts of the static library they don't use.
+if(NOT MSVC)
+    target_compile_options(eolib PRIVATE -ffunction-sections -fdata-sections)
+endif()
+
 if(NOT BUILD_SHARED_LIBS)
     target_compile_definitions(eolib PUBLIC EOLIB_STATIC_DEFINE)
 elseif(MSVC)

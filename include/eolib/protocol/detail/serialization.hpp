@@ -93,13 +93,19 @@ std::string FormatValue(const T& value)
 {
     if constexpr (std::is_enum_v<T>)
     {
+#ifndef EOLIB_NO_ENUM_STRINGS
         // Found via argument-dependent lookup in the enum's namespace.
         return ToString(value);
+#else
+        return std::to_string(static_cast<std::underlying_type_t<T>>(value));
+#endif
     }
+#ifndef EOLIB_NO_STRUCT_STRINGS
     else if constexpr (std::is_base_of_v<Serializable, T>)
     {
         return value.ToString();
     }
+#endif
     else
     {
         static_assert(std::is_integral_v<T>, "Unsupported type for FormatValue");

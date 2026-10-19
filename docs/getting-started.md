@@ -24,8 +24,8 @@ headers you need:
 ## Protocol types
 
 Generated types derive from `eolib::protocol::Serializable`, which provides `Serialize(EoWriter&)`,
-`Deserialize(EoReader&)`, `ByteSize()` and `ToString()`, and can be written to a `std::ostream` with `operator<<`.
-Enums have `ToString(value)` and `operator<<` too. Structs also have `operator==` and `operator!=`.
+`Deserialize(EoReader&)`, `ByteSize()` and `ToString()`, and can be written to a `std::ostream` with `operator<<` (unless the library is built with `EOLIB_STRUCT_STRINGS=OFF`).
+Enums have `ToString(value)` and `operator<<` too, unless the library is built with `EOLIB_ENUM_STRINGS=OFF`. Structs also have `operator==` and `operator!=`.
 
 | Protocol type | C++ type |
 |---|---|

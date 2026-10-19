@@ -107,6 +107,22 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure --parallel 4
 
+      - name: Build and test string toggles
+        if: matrix.name == 'Ubuntu GCC'
+        run: |
+          for toggles in \
+            "-DEOLIB_ENUM_STRINGS=OFF" \
+            "-DEOLIB_STRUCT_STRINGS=OFF" \
+            "-DEOLIB_ENUM_STRINGS=OFF -DEOLIB_STRUCT_STRINGS=OFF"; do
+            echo "::group::${toggles}"
+            rm -rf build-toggles
+            cmake -S . -B build-toggles -DCMAKE_BUILD_TYPE=Release -DEOLIB_WARNINGS_AS_ERRORS=ON \
+              ${{ matrix.cmake_args }} ${toggles}
+            cmake --build build-toggles --parallel 4
+            ctest --test-dir build-toggles --output-on-failure --parallel 4
+            echo "::endgroup::"
+          done
+
       - name: Rebuild offline
         run: |
           cmake -S . -B build -DEOLIB_OFFLINE=ON

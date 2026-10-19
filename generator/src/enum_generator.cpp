@@ -19,6 +19,8 @@ void EnumGenerator::Generate(const ProtocolFile& file, std::vector<OutputFile>& 
 
     GeneratedFile source("src/" + file.IncludePath("enums.cpp"), GeneratedFile::Kind::Source);
     source.Includes({file.IncludePath("enums.hpp")}, {"ostream", "string"});
+    source.Line("#ifndef EOLIB_NO_ENUM_STRINGS");
+    source.Line();
     source.BeginNamespace(file.Namespace());
 
     for (const auto& protocol_enum : file.enums)
@@ -49,6 +51,8 @@ void EnumGenerator::Generate(const ProtocolFile& file, std::vector<OutputFile>& 
         header.Dedent();
         header.Line("};");
         header.Line();
+        header.Line("#ifndef EOLIB_NO_ENUM_STRINGS");
+        header.Line();
         header.DocComment("Gets the name of a " + protocol_enum.name +
                           " value.\n\n"
                           "@param value the value to get the name of.\n"
@@ -63,6 +67,8 @@ void EnumGenerator::Generate(const ProtocolFile& file, std::vector<OutputFile>& 
                           "@see ToString(" +
                           protocol_enum.name + ")");
         header.Line("EOLIB_API std::ostream& operator<<(std::ostream& stream, " + protocol_enum.name + " value);");
+        header.Line();
+        header.Line("#endif");
         header.Line();
 
         source.Open("std::string ToString(" + protocol_enum.name + " value)");
@@ -89,6 +95,8 @@ void EnumGenerator::Generate(const ProtocolFile& file, std::vector<OutputFile>& 
 
     header.EndNamespace(file.Namespace());
     source.EndNamespace(file.Namespace());
+    source.Line();
+    source.Line("#endif");
     result.push_back(header.ToOutput());
     result.push_back(source.ToOutput());
 }

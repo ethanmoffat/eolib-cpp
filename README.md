@@ -158,6 +158,8 @@ fails with an explanation if a dependency isn't available locally.
 | `EOLIB_WARNINGS_AS_ERRORS` | `OFF` | Treat compiler warnings as errors |
 | `EOLIB_OFFLINE` | `OFF` | Build without downloading dependencies (see [Offline builds](#offline-builds)) |
 | `EOLIB_BUILD_DOCS` | `OFF` | Add a `docs` target that builds the API reference (see [Building the docs](#building-the-docs)) |
+| `EOLIB_ENUM_STRINGS` | `ON` | Build `ToString(value)` and `operator<<` for protocol enums. Turn it off to make static executables smaller; enum fields are then printed as numbers by the generated `ToString()` methods |
+| `EOLIB_STRUCT_STRINGS` | `ON` | Build `ToString()` and `operator<<` for protocol structs and packets (`Serializable`). Turn it off to make static executables smaller |
 | `BUILD_SHARED_LIBS` | `OFF` | Build a shared library |
 | `EOLIB_PROTOCOL_XML_DIR` | `eo-protocol/xml` | The protocol XML directory to generate code from |
 | `EOLIB_GENERATOR_EXECUTABLE` | (empty) | A prebuilt `eolib-protocol-gen` to use instead of building one |

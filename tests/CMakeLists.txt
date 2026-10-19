@@ -48,6 +48,11 @@ list(APPEND eolib_test_sources ${eolib_root_test_sources})
 file(GLOB eolib_windows_test_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/windows_*_test.cpp")
 list(REMOVE_ITEM eolib_test_sources ${eolib_windows_test_sources})
 
+if(NOT EOLIB_ENUM_STRINGS OR NOT EOLIB_STRUCT_STRINGS)
+    # The captured packet tests print family and action names, and packets on failure.
+    list(REMOVE_ITEM eolib_test_sources "${CMAKE_CURRENT_SOURCE_DIR}/protocol/captured_packets_test.cpp")
+endif()
+
 add_executable(eolib_tests ${eolib_test_sources} "${eolib_test_properties_source}")
 add_dependencies(eolib_tests eolib_generate_test_properties)
 

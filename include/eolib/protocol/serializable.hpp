@@ -32,10 +32,12 @@ public:
     /// @return the deserialized size in bytes, or 0 for an object that was not deserialized.
     virtual int ByteSize() const noexcept = 0;
 
+#ifndef EOLIB_NO_STRUCT_STRINGS
     /// Gets a human-readable representation of this object, for debugging purposes.
     ///
     /// @return the object's fields and values, as a string.
     virtual std::string ToString() const = 0;
+#endif
 
 protected:
     Serializable() = default;
@@ -45,6 +47,7 @@ protected:
     Serializable& operator=(Serializable&&) = default;
 };
 
+#ifndef EOLIB_NO_STRUCT_STRINGS
 /// Writes a human-readable representation of an object to a stream, for debugging purposes.
 ///
 /// @param stream the stream to write to.
@@ -52,5 +55,6 @@ protected:
 /// @return the stream.
 /// @see Serializable::ToString
 EOLIB_API std::ostream& operator<<(std::ostream& stream, const Serializable& value);
+#endif
 
 } // namespace eolib::protocol

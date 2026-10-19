@@ -203,7 +203,9 @@ TEST(ProtocolRulesTest, UnrecognizedEnumValueIsPersisted)
 
     const auto result = DeserializeFromBytes<server::AvatarRemoveServerPacket>(SerializeToBytes(packet));
     EXPECT_EQ(result.warp_effect, unknown);
+#ifndef EOLIB_NO_ENUM_STRINGS
     EXPECT_EQ(server::ToString(unknown), "Unrecognized(100)");
+#endif
 }
 
 // elements.md: an array without a length or delimiter reads as many elements as fit in the remaining data.

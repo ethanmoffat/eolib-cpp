@@ -36,12 +36,14 @@ client::WalkPlayerClientPacket MakeWalkPacket()
 
 } // namespace
 
+#ifndef EOLIB_NO_ENUM_STRINGS
 TEST(GeneratedProtocolTest, EnumToString)
 {
     EXPECT_EQ(ToString(Direction::Down), "Down");
     EXPECT_EQ(ToString(PacketFamily::Walk), "Walk");
     EXPECT_EQ(ToString(static_cast<Direction>(99)), "Unrecognized(99)");
 }
+#endif
 
 TEST(GeneratedProtocolTest, PacketIdentifiers)
 {
@@ -91,22 +93,37 @@ TEST(GeneratedProtocolTest, EqualityIgnoresByteSize)
     EXPECT_EQ(deserialized, packet);
 }
 
+#ifndef EOLIB_NO_STRUCT_STRINGS
 TEST(GeneratedProtocolTest, ToString)
 {
-    EXPECT_EQ(MakeWalkPacket().ToString(),
-              "WalkPlayerClientPacket{walk_action=WalkAction{direction=Right, timestamp=123456, "
-              "coords=Coords{x=10, y=20}}}");
+#ifndef EOLIB_NO_ENUM_STRINGS
+    const std::string direction = "Right";
+#else
+    const std::string direction = "3";
+#endif
+    EXPECT_EQ(MakeWalkPacket().ToString(), "WalkPlayerClientPacket{walk_action=WalkAction{direction=" + direction +
+                                               ", timestamp=123456, coords=Coords{x=10, y=20}}}");
 }
 
 TEST(GeneratedProtocolTest, StreamOutput)
 {
     std::ostringstream stream;
-    stream << MakeWalkPacket() << ' ' << Direction::Left << ' ' << static_cast<Direction>(99) << ' '
-           << client::ChairRequestClientPacket::SitActionDataSit();
-    EXPECT_EQ(stream.str(), MakeWalkPacket().ToString() + " Left Unrecognized(99) " +
-                                client::ChairRequestClientPacket::SitActionDataSit().ToString());
+    stream << MakeWalkPacket() << ' ' << client::ChairRequestClientPacket::SitActionDataSit();
+    EXPECT_EQ(stream.str(),
+              MakeWalkPacket().ToString() + " " + client::ChairRequestClientPacket::SitActionDataSit().ToString());
 }
+#endif
 
+#ifndef EOLIB_NO_ENUM_STRINGS
+TEST(GeneratedProtocolTest, EnumStreamOutput)
+{
+    std::ostringstream stream;
+    stream << Direction::Left << ' ' << static_cast<Direction>(99);
+    EXPECT_EQ(stream.str(), "Left Unrecognized(99)");
+}
+#endif
+
+#ifndef EOLIB_NO_STRUCT_STRINGS
 TEST(GeneratedProtocolTest, StreamOutputThroughBaseReference)
 {
     const auto packet = MakeWalkPacket();
@@ -115,6 +132,7 @@ TEST(GeneratedProtocolTest, StreamOutputThroughBaseReference)
     stream << base;
     EXPECT_EQ(stream.str(), packet.ToString());
 }
+#endif
 
 TEST(GeneratedProtocolTest, SwitchRoundTrip)
 {
@@ -208,7 +226,9 @@ TEST(GeneratedProtocolTest, NamedHardcodedField_IsComparedAndPrinted)
     client::TradeRequestClientPacket b;
     b.request_type = 138;
     EXPECT_NE(a, b);
+#ifndef EOLIB_NO_STRUCT_STRINGS
     EXPECT_EQ(b.ToString(), "TradeRequestClientPacket{request_type=138, player_id=0}");
+#endif
 }
 
 TEST(GeneratedProtocolTest, PacketFactory)

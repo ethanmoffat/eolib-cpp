@@ -36,10 +36,12 @@ public:
         return byte_size_;
     }
 
+#ifndef EOLIB_NO_STRUCT_STRINGS
     std::string ToString() const override
     {
         return "TestSerializable{value=" + std::to_string(value) + "}";
     }
+#endif
 
 private:
     int byte_size_ = 0;
@@ -62,9 +64,12 @@ TEST(SerializableTest, RoundTripThroughInterface)
     target->Deserialize(reader);
 
     EXPECT_EQ(target->ByteSize(), 2);
+#ifndef EOLIB_NO_STRUCT_STRINGS
     EXPECT_EQ(target->ToString(), "TestSerializable{value=12345}");
+#endif
 }
 
+#ifndef EOLIB_NO_STRUCT_STRINGS
 TEST(SerializableTest, StreamOutputUsesToString)
 {
     TestSerializable value;
@@ -73,5 +78,6 @@ TEST(SerializableTest, StreamOutputUsesToString)
     stream << value;
     EXPECT_EQ(stream.str(), "TestSerializable{value=7}");
 }
+#endif
 
 } // namespace

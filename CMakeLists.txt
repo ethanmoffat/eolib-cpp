@@ -28,6 +28,8 @@ option(EOLIB_INSTALL "Generate install rules for eolib" ${EOLIB_IS_TOP_LEVEL})
 option(EOLIB_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 option(EOLIB_OFFLINE "Build without downloading dependencies (no internet connection)" OFF)
 option(EOLIB_BUILD_DOCS "Add a docs target that builds the HTML API reference with Doxygen" OFF)
+option(EOLIB_ENUM_STRINGS "Generate ToString and operator<< for protocol enums" ON)
+option(EOLIB_STRUCT_STRINGS "Generate ToString and operator<< for protocol structs and packets" ON)
 
 if(EOLIB_IS_TOP_LEVEL)
     set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
