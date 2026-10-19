@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-beta.7] - 2026-10-18
+
 ### Changed
 - `EoWriter` no longer constructs `std::string` from `std::string_view` in its error messages. With LTO, that constructor links libstdc++'s `lt4-string-inst.o`, which pulls in all of `wstring`.
 
@@ -97,7 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests for the packets in `eo-captured-packets`, checking byte-exact round trips and the field values of each packet against the captured properties, and pub/map file tests.
 - Documentation: getting started guide.
 
-[Unreleased]: https://github.com/ethanmoffat/eolib-cpp/compare/v0.1.0-beta.6...HEAD
+[Unreleased]: https://github.com/ethanmoffat/eolib-cpp/compare/v0.1.0-beta.7...HEAD
+[0.1.0-beta.7]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.7
 [0.1.0-beta.6]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.6
 [0.1.0-beta.5]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.5
 [0.1.0-beta.4]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.4

@@ -8,7 +8,7 @@ project(
     DESCRIPTION "Core C++ library for writing Endless Online applications"
     HOMEPAGE_URL "https://github.com/ethanmoffat/eolib-cpp"
     LANGUAGES CXX)
-set(EOLIB_VERSION_SUFFIX "beta.6")
+set(EOLIB_VERSION_SUFFIX "beta.7")
 
 if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)
