@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `EoWriter` no longer constructs `std::string` from `std::string_view` in its error messages. With LTO, that constructor links libstdc++'s `lt4-string-inst.o`, which pulls in all of `wstring`.
+
 ## [0.1.0-beta.6] - 2026-10-18
 
 ### Added

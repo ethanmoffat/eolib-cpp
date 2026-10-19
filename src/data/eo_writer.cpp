@@ -22,6 +22,8 @@ void CheckNumberSize(int number, unsigned int max)
     }
 }
 
+// Strings are built from data() and size(), not the string_view constructor: with LTO, that constructor links
+// libstdc++'s lt4-string-inst.o, which pulls in all of wstring.
 void CheckStringLength(std::string_view str, int length, bool padded)
 {
     if (length < 0)
@@ -36,14 +38,14 @@ void CheckStringLength(std::string_view str, int length, bool padded)
         {
             return;
         }
-        throw std::invalid_argument("Padded string \"" + std::string(str) + "\" is too large for a length of " +
-                                    std::to_string(length) + ".");
+        throw std::invalid_argument("Padded string \"" + std::string(str.data(), str.size()) +
+                                    "\" is too large for a length of " + std::to_string(length) + ".");
     }
 
     if (str.size() != expected)
     {
-        throw std::invalid_argument("String \"" + std::string(str) + "\" does not have expected length of " +
-                                    std::to_string(length) + ".");
+        throw std::invalid_argument("String \"" + std::string(str.data(), str.size()) +
+                                    "\" does not have expected length of " + std::to_string(length) + ".");
     }
 }
 
