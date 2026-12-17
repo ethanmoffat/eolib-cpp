@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-beta.8] - 2026-12-16
+
 ### Updated
 - Pulled in changes for eo-protocol, with impact to generated code:
     - [Change inn alternate_spawn_enabled to alternate_spawn_level](https://github.com/cirras/eo-protocol/commit/7fe75e651e11ef04ff5b6aca37c34c8d5517e9eb): `InnRecord::alternate_spawn_enabled` (bool) is now `InnRecord::alternate_spawn_level` (int). Players at or above this level respawn at the alternate spawn point; 0 disables it.
@@ -103,7 +105,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests for the packets in `eo-captured-packets`, checking byte-exact round trips and the field values of each packet against the captured properties, and pub/map file tests.
 - Documentation: getting started guide.
 
-[Unreleased]: https://github.com/ethanmoffat/eolib-cpp/compare/v0.1.0-beta.7...HEAD
+[Unreleased]: https://github.com/ethanmoffat/eolib-cpp/compare/v0.1.0-beta.8...HEAD
+[0.1.0-beta.8]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.8
 [0.1.0-beta.7]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.7
 [0.1.0-beta.6]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.6
 [0.1.0-beta.5]: https://github.com/ethanmoffat/eolib-cpp/releases/tag/v0.1.0-beta.5
